@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CLI Reg – Web Version</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="card">
+      <h1>CLI Reg – Web Tool</h1>
+      <p class="subtitle">
+        Upload a CSV, inspect its structure, and analyze correlation &amp; regression between two numeric columns.
+      </p>
+    </div>
+
+    <!-- 1. Upload CSV -->
+    <div class="card">
+      <h2>1. Upload CSV</h2>
+      <div class="file-row">
+        <span class="file-label">Choose your dataset (.csv):</span>
+        <input type="file" id="csvFile" accept=".csv" />
+      </div>
+      <p class="helper">After upload, the app will show df.shape, df.columns, and df.head(3).</p>
+    </div>
+
+    <!-- 2. Choose columns by clicking -->
+    <div class="card">
+      <h2>2. Choose Columns by Clicking</h2>
+
+      <div id="columnListContainer">
+        <p class="helper" id="columnListHelper">
+          Columns will appear below after you upload a CSV. Click once to select X (first), then click another for Y (second).
+          Click again on a selected column to unselect it.
+        </p>
+
+        <!-- Box around column names -->
+        <div class="column-list-box">
+          <div id="columnList" class="column-list"></div>
+        </div>
+      </div>
+
+      <p class="helper" style="margin-top:0.5rem;">
+        Selected X column:
+        <span id="selectedX" style="font-weight:bold;">(none)</span><br />
+        Selected Y column:
+        <span id="selectedY" style="font-weight:bold;">(none)</span>
+      </p>
+
+      <!-- Highlighted run button -->
+      <button type="button" id="runButton">Run Correlation &amp; Regression</button>
+    </div>
+
+    <!-- CSV info -->
+    <div class="card">
+      <h2>CSV Info</h2>
+      <pre id="csvInfo"></pre>
+    </div>
+
+    <!-- Result text -->
+    <div class="card">
+      <h2>Correlation &amp; Regression Result</h2>
+      <pre id="result"></pre>
+    </div>
+
+    <!-- Plot -->
+    <div class="card">
+      <h2>Scatter Plot with Regression Line</h2>
+      <canvas
+        id="plotCanvas"
+        width="600"
+        height="360"
+        style="max-width:100%; border:1px solid #e5e7eb; border-radius:6px;"
+      ></canvas>
+      <p class="helper">Blue dots: data points, red line: least-squares regression line.</p>
+    </div>
+  </div>
+  
+  <footer>
+    <p>&copy; 8 Feb. 2026 David Zou</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+:root {
+  --bg-color: #f5f5f8;
+  --bg-card: #ffffff;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.06);
+  --accent-strong: #1d4ed8;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+  --danger: #dc2626;
+  --radius: 10px;
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+/* Central container */
+.app-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Card containers */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Header */
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Section titles */
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* File input row */
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.file-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+input[type="file"] {
+  font-size: 0.9rem;
+}
+
+/* Nicer file button (supported browsers) */
+input[type="file"]::file-selector-button {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: rgba(37, 99, 235, 0.12);
+}
+
+/* Preformatted output areas */
+pre {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: #f9fafb;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #111827;
+  overflow-x: auto;
+  max-height: 260px;
+}
+
+/* Helper text */
+.helper {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* Column selection box */
+.column-list-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: #f9fafb;
+  padding: 0.7rem 0.8rem;
+  margin-top: 0.4rem;
+}
+
+/* Column list */
+.column-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+/* Column "pill" buttons */
+.column-pill {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--text-main);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.05s ease,
+    box-shadow 0.1s ease;
+}
+
+.column-pill:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-0.5px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* X selection highlight (blue) */
+.column-pill.selected-x {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+}
+
+/* Y selection highlight (green) */
+.column-pill.selected-y {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5);
+}
+
+/* Highlighted "Run Correlation & Regression" button */
+#runButton {
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  border: none;
+  padding: 0.55rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  box-shadow: 0 9px 22px rgba(37, 99, 235, 0.45);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.1s ease;
+}
+
+#runButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 28px rgba(37, 99, 235, 0.55);
+  filter: brightness(1.03);
+}
+
+#runButton:active {
+  transform: translateY(0);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.4);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .app-shell {
+    margin-top: 1.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .card {
+    padding: 1rem 1.1rem;
+  }
+}
